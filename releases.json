@@ -1,0 +1,54 @@
+[
+ {
+  "tag_name": "omnity-v1.6.0",
+  "name": "Omnity v1.6.0",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.6.0",
+  "body": "Local music now fills missing metadata, lyrics, and artwork in the background, with validated tags saved into supported audio files. Lyrics can be manually realigned with a tap, and the correction persists. The first-run welcome is shorter, ending after sign-in or choosing “Not now.”\n\nInstall over the official app to keep your settings. Choose **arm64-v8a** for most recent phones or **universal** if unsure. The release uses the official signing identity; `SHA256SUMS.txt` contains APK checksums.\n\n• Local music enriches missing metadata, lyrics, and artwork while playing.\n• Supported audio files keep verified tags across scans and reinstalls.\n• Tap a lyric line to realign it; the correction persists without interrupting audio.\n• A shorter welcome flow removes the GitHub/Discord invitation page.",
+  "highlights": [
+   "Local music enriches missing metadata, lyrics, and artwork while playing.",
+   "Supported audio files keep verified tags across scans and reinstalls.",
+   "Tap a lyric line to realign it; the correction persists without interrupting audio.",
+   "A shorter welcome flow removes the GitHub/Discord invitation page."
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-18T12:17:53Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.6.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/Omnity-TV-v1.6.0.apk",
+    "size": 19181993
+   },
+   {
+    "name": "Omnity-v1.6.0-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/Omnity-v1.6.0-arm64-v8a.apk",
+    "size": 38725262
+   },
+   {
+    "name": "Omnity-v1.6.0-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/Omnity-v1.6.0-armeabi-v7a.apk",
+    "size": 34561220
+   },
+   {
+    "name": "Omnity-v1.6.0-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/Omnity-v1.6.0-universal.apk",
+    "size": 84995424
+   },
+   {
+    "name": "Omnity-v1.6.0-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/Omnity-v1.6.0-x86_64.apk",
+    "size": 41690921
+   },
+   {
+    "name": "Omnity-Wear-v1.6.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/Omnity-Wear-v1.6.0.apk",
+    "size": 29311754
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.6.0/SHA256SUMS.txt",
+    "size": 551
+   }
+  ]
+ }
+]
