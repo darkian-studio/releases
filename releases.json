@@ -1,5 +1,56 @@
 [
  {
+  "tag_name": "omnity-v1.7.2",
+  "name": "Omnity v1.7.2",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.7.2",
+  "body": "Local song enrichment is more reliable when tags are incomplete. It now checks a duration-matched Deezer catalog result alongside MusicBrainz and Apple, uses ISRCs to reconcile the same recording across providers, and strips trailing parenthetical upload notes from filenames before looking up metadata.\n\nInstall over the official app to keep your settings. Choose **arm64-v8a** for most recent phones or **universal** if unsure. The release uses the official signing identity; `SHA256SUMS.txt` contains APK checksums.\n\n- Local songs can still be identified when MusicBrainz is unavailable, provided another catalog returns a title, artist and duration match.\n- Duplicate release entries for the same ISRC no longer create false recording ambiguity.\n- Filename labels such as `(lyrics)` and `(128k)` no longer interfere with artist and title parsing.",
+  "highlights": [
+   "Local songs can still be identified when MusicBrainz is unavailable, provided another catalog returns a title, artist and duration match.",
+   "Duplicate release entries for the same ISRC no longer create false recording ambiguity.",
+   "Filename labels such as `(lyrics)` and `(128k)` no longer interfere with artist and title parsing."
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-18T16:14:06Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.7.2.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/Omnity-TV-v1.7.2.apk",
+    "size": 19198377
+   },
+   {
+    "name": "Omnity-Wear-v1.7.2.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/Omnity-Wear-v1.7.2.apk",
+    "size": 29344522
+   },
+   {
+    "name": "Omnity-v1.7.2-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/Omnity-v1.7.2-arm64-v8a.apk",
+    "size": 38741646
+   },
+   {
+    "name": "Omnity-v1.7.2-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/Omnity-v1.7.2-armeabi-v7a.apk",
+    "size": 34577604
+   },
+   {
+    "name": "Omnity-v1.7.2-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/Omnity-v1.7.2-universal.apk",
+    "size": 85011808
+   },
+   {
+    "name": "Omnity-v1.7.2-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/Omnity-v1.7.2-x86_64.apk",
+    "size": 41707305
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.7.2/SHA256SUMS.txt",
+    "size": 551
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.7.0",
   "name": "Omnity v1.7.0",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.7.0",
