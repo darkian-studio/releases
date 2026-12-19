@@ -1,5 +1,58 @@
 [
  {
+  "tag_name": "omnity-v1.9.1",
+  "name": "Omnity v1.9.1",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.9.1",
+  "body": "## Player quick actions\n\nThe player's three-dot menu is now a compact, anchored quick-actions stack. It puts the actions that otherwise take several taps to reach directly beside the control:\n\n- **Share** opens the existing song share-card flow.\n- **Download** starts a download, retries a failed one, or cancels/removes an existing download.\n- **Playlist** opens the playlist picker for the current song.\n- **Repeat** cycles through off, repeat all and repeat one, with a distinct icon for each state.\n- **More** still opens the complete player menu.\n\nActions that are not supported for the current stream are not shown. The sleep timer was removed from this menu because it is already available at the bottom of the player.\n\n## Player Studio\n\nLong-pressing the player cover now opens Player Studio so you can preview and choose among the eight player styles. The existing double-tap gestures for seeking backward or forward by ten seconds remain available.\n\n## LSS (Lyrical Screen Saver)\n\nLSS now gives the active lyric the visual focus: a compact, centered lyric window keeps the current line prominent while surrounding lines remain available by scrolling. The active line uses the configured palette/accent, with a restored animated glow. Tips remain at the top, song and artist details at the bottom, and the subtle animated equalizer sits below them.\n\nTap a lyric line to correct its timing; double-tap the background to exit. The display remains OLED-friendly, with a pure-black background and subtle anti-burn-in movement.\n\n## Install\n\nInstall over the official app to keep your settings. Choose **arm64-v8a** for most recent phones or **universal** if unsure. The release uses the official signing identity; `SHA256SUMS.txt` contains APK checksums.",
+  "highlights": [
+   "**Share** opens the existing song share-card flow.",
+   "**Download** starts a download, retries a failed one, or cancels/removes an existing download.",
+   "**Playlist** opens the playlist picker for the current song.",
+   "**Repeat** cycles through off, repeat all and repeat one, with a distinct icon for each state.",
+   "**More** still opens the complete player menu."
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-19T19:58:01Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.9.1.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/Omnity-TV-v1.9.1.apk",
+    "size": 19198377
+   },
+   {
+    "name": "Omnity-Wear-v1.9.1.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/Omnity-Wear-v1.9.1.apk",
+    "size": 29344522
+   },
+   {
+    "name": "Omnity-v1.9.1-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/Omnity-v1.9.1-arm64-v8a.apk",
+    "size": 38790042
+   },
+   {
+    "name": "Omnity-v1.9.1-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/Omnity-v1.9.1-armeabi-v7a.apk",
+    "size": 34626000
+   },
+   {
+    "name": "Omnity-v1.9.1-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/Omnity-v1.9.1-universal.apk",
+    "size": 85060204
+   },
+   {
+    "name": "Omnity-v1.9.1-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/Omnity-v1.9.1-x86_64.apk",
+    "size": 41755701
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.1/SHA256SUMS.txt",
+    "size": 551
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.9.0",
   "name": "Omnity v1.9.0",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.9.0",
