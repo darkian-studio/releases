@@ -1,5 +1,52 @@
 [
  {
+  "tag_name": "omnity-v1.8.0",
+  "name": "Omnity v1.8.0",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.8.0",
+  "body": "## LyricGlow\n\nShow the current and next synced lyric lines on a dim, black screen when you turn the display off while music is playing. Enable it under **Settings → Lyrics → Outside the app → LyricGlow** and grant Display over other apps permission when prompted.\n\nLyricGlow is an AOD-like lock-screen display, not Samsung's native Always On Display. It keeps the phone's main display awake at very low brightness and therefore uses more battery than native AOD.\n\n## Install\n\nInstall over the official app to keep your settings. Choose **arm64-v8a** for most recent phones or **universal** if unsure. The release uses the official signing identity; `SHA256SUMS.txt` contains APK checksums.",
+  "highlights": null,
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-19T01:38:35Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.8.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/Omnity-TV-v1.8.0.apk",
+    "size": 19198377
+   },
+   {
+    "name": "Omnity-Wear-v1.8.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/Omnity-Wear-v1.8.0.apk",
+    "size": 29344522
+   },
+   {
+    "name": "Omnity-v1.8.0-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/Omnity-v1.8.0-arm64-v8a.apk",
+    "size": 38741742
+   },
+   {
+    "name": "Omnity-v1.8.0-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/Omnity-v1.8.0-armeabi-v7a.apk",
+    "size": 34577700
+   },
+   {
+    "name": "Omnity-v1.8.0-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/Omnity-v1.8.0-universal.apk",
+    "size": 85011904
+   },
+   {
+    "name": "Omnity-v1.8.0-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/Omnity-v1.8.0-x86_64.apk",
+    "size": 41707401
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.8.0/SHA256SUMS.txt",
+    "size": 551
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.7.2",
   "name": "Omnity v1.7.2",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.7.2",
