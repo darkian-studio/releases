@@ -1,5 +1,59 @@
 [
  {
+  "tag_name": "omnity-v1.9.0",
+  "name": "Omnity v1.9.0",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.9.0",
+  "body": "## Player Studio\n\nCustomise the full player without digging through Settings. **Hold the cover** to open Player Studio, preview styles on the song currently playing, and apply a style immediately.\n\nChoose from Classic, Apple Music, Vinyl, Lyrics-first, Minimal, Cassette, Halo and Polaroid layouts, with available cover variants. Fine-tune the player live:\n\n- Background appearance and cover presentation: full-screen artwork, corner radius, moving artwork, artwork-tinted glow and animated covers.\n- Playback controls, volume-bar visibility and double-tap-to-seek.\n- Wavy or waveform seek bars and elapsed/remaining time display.\n- Lyrics animation styles and glow on the currently sung line.\n\n## Quick actions\n\nThe player's three-dot control now opens an animated quick-actions menu over the cover. It puts **Repeat**, **Sleep timer**, **See video**, **Full video** and **More** within quick reach. More opens the complete player menu.\n\n## Karaoke lyrics\n\nTimed lyrics now have richer word-level motion: the sung word rises into place, held notes swell, and a moving glow follows the vocal across the line. The rendering accounts for right-to-left text and has a non-shader fallback on older Android versions. Choose the lyric animation and sung-line glow in Player Studio.\n\n## LSS (Lyrical Screen Saver)\n\nLyricGlow has evolved into LSS: a full-screen, OLED-friendly display of your synced lyrics while the phone is locked. Follow the whole song by scrolling, let the current line stay highlighted as playback advances, and tap a line to correct its timing. Double-tap the background to leave LSS.\n\nThe screen uses normal display brightness rather than forcing the display to dim. Its pure-black background and subtle screen movement help reduce power use and burn-in; song and artist details and rotating tips stay out of the way. Your existing LyricGlow setting is preserved.\n\n## Other changes\n\n- Updated the media notification's small icon to use the Omnity mark.\n- Fixed player quick-menu anchoring so the menu is positioned from the specific three-dot button that opened it, rather than another hidden player header.\n\n## Install\n\nInstall over the official app to keep your settings. Choose **arm64-v8a** for most recent phones or **universal** if unsure. The release uses the official signing identity; `SHA256SUMS.txt` contains APK checksums.",
+  "highlights": [
+   "Background appearance and cover presentation: full-screen artwork, corner radius, moving artwork, artwork-tinted glow and animated covers.",
+   "Playback controls, volume-bar visibility and double-tap-to-seek.",
+   "Wavy or waveform seek bars and elapsed/remaining time display.",
+   "Lyrics animation styles and glow on the currently sung line.",
+   "Updated the media notification's small icon to use the Omnity mark.",
+   "Fixed player quick-menu anchoring so the menu is positioned from the specific three-dot button that opened it, rather than another hidden player header."
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-19T17:42:47Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.9.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/Omnity-TV-v1.9.0.apk",
+    "size": 19198377
+   },
+   {
+    "name": "Omnity-Wear-v1.9.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/Omnity-Wear-v1.9.0.apk",
+    "size": 29344522
+   },
+   {
+    "name": "Omnity-v1.9.0-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/Omnity-v1.9.0-arm64-v8a.apk",
+    "size": 38790038
+   },
+   {
+    "name": "Omnity-v1.9.0-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/Omnity-v1.9.0-armeabi-v7a.apk",
+    "size": 34625996
+   },
+   {
+    "name": "Omnity-v1.9.0-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/Omnity-v1.9.0-universal.apk",
+    "size": 85060200
+   },
+   {
+    "name": "Omnity-v1.9.0-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/Omnity-v1.9.0-x86_64.apk",
+    "size": 41755697
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.9.0/SHA256SUMS.txt",
+    "size": 551
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.8.0",
   "name": "Omnity v1.8.0",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.8.0",
