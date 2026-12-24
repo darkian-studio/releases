@@ -1,5 +1,58 @@
 [
  {
+  "tag_name": "omnity-v1.10.0",
+  "name": "Omnity v1.10.0",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.10.0",
+  "body": "## Managed music cache\n\nSongs you actually listen to are now kept offline automatically, in app-private storage that survives **Clear cache**:\n\n- A song is kept once you've heard a qualifying stretch of it — 30 seconds, or half the song if shorter — measured by what you really played, at any playback speed and across seeks.\n- Kept songs stay for 7 days after the last listen by default (1, 3, 7, 14 or 30 days), then expire. When the cache is full, the least-recently-listened songs go first.\n- **Settings → Downloads and storage → Cache management** shows what's kept, how much space it uses, and when each song expires. You can remove individual songs or clear the whole cache there; songs being saved to Downloads are never interrupted.\n- Turning automatic caching off stops new songs being kept; songs already kept expire normally. Caching uses unmetered connections only unless you allow mobile data.\n- Downloading a song that's already kept is instant: the cached copy becomes the download, with no second fetch. If the copy can't be saved, the download falls back to fetching normally.\n\nThe old song cache in Settings → Storage is gone, replaced by Cache management. Downloaded songs are unaffected.\n\n## Music video from the cover\n\nTapping the player cover now switches the song to its music video where one is available; tapping again returns to audio.\n\n## Install\n\nInstall over the official app to keep your settings. Choose **arm64-v8a** for most recent phones or **universal** if unsure. The release uses the official signing identity; `SHA256SUMS.txt` contains APK checksums.",
+  "highlights": [
+   "A song is kept once you've heard a qualifying stretch of it — 30 seconds, or half the song if shorter — measured by what you really played, at any playback speed and across seeks.",
+   "Kept songs stay for 7 days after the last listen by default (1, 3, 7, 14 or 30 days), then expire. When the cache is full, the least-recently-listened songs go first.",
+   "**Settings → Downloads and storage → Cache management** shows what's kept, how much space it uses, and when each song expires. You can remove individual songs or clear the whole cache there; songs being saved to Downloads are never interrupted.",
+   "Turning automatic caching off stops new songs being kept; songs already kept expire normally. Caching uses unmetered connections only unless you allow mobile data.",
+   "Downloading a song that's already kept is instant: the cached copy becomes the download, with no second fetch. If the copy can't be saved, the download falls back to fetching normally."
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-24T12:11:51Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.10.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/Omnity-TV-v1.10.0.apk",
+    "size": 19247525
+   },
+   {
+    "name": "Omnity-Wear-v1.10.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/Omnity-Wear-v1.10.0.apk",
+    "size": 29459214
+   },
+   {
+    "name": "Omnity-v1.10.0-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/Omnity-v1.10.0-arm64-v8a.apk",
+    "size": 38855582
+   },
+   {
+    "name": "Omnity-v1.10.0-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/Omnity-v1.10.0-armeabi-v7a.apk",
+    "size": 34691540
+   },
+   {
+    "name": "Omnity-v1.10.0-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/Omnity-v1.10.0-universal.apk",
+    "size": 85125744
+   },
+   {
+    "name": "Omnity-v1.10.0-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/Omnity-v1.10.0-x86_64.apk",
+    "size": 41821241
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.10.0/SHA256SUMS.txt",
+    "size": 557
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.9.1",
   "name": "Omnity v1.9.1",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.9.1",
