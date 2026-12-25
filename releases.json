@@ -1,5 +1,69 @@
 [
  {
+  "tag_name": "omnity-v1.11.5",
+  "name": "Omnity v1.11.5",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.11.5",
+  "body": "# Dynamic Island fixes and the Nothing global theme — v1.11.5\n\nv1.11.5 is a focused update to the existing Dynamic Island implementation\n(see [1.11.4.md](1.11.4.md) for the ported runtime). It fixes the\nforeground-app swipe blocker, replaces the former second pill style with a\nshared Nothing Phone global theme, puts icons above labels in the island's\naction popover, and makes expanded lyrics grow downward. Version 1.11.5 is\nversionCode 65. No upstream re-port, no TDLib rebuild, no other feature work.\n\n## 1. Swipe-to-expand over any foreground app (release blocker)\n\nRoot cause found in `dynamicisland/ui/IslandOverlay.kt`: the touch window's\n`FLAG_NOT_TOUCHABLE` state was only a mutation of the params object. It\nreached the window manager lazily, on the next `setWindow` whose cache key\ndiffered — a render that early-returned (unchanged signature) or a\nforeground-app transition therefore left a *visible* island whose touch\nwindow stayed untouchable. On the launcher the next resize usually repaired\nit; over a foreground app the island looked alive but took no swipe.\n\nFix, in the same file:\n\n- `setTouchable` now pushes the flag change to the window manager\n  immediately (forced `updateViewLayout`), bypassing the apply-cache.\n- `reassertWindows()` runs whenever the confirmed foreground package changes\n  (and on settings changes): it re-adds the touch window if the system\n  dropped it, re-applies the touchable state for the current mode, clears\n  the apply-cache and re-pushes the window layout. The island is touchable\n  over **any** foreground app while visible/compa­ct/idle; source-app\n  suppression is unchanged — a suppressed island renders HIDDEN and\n  untouchable, so there is correctly nothing to swipe.\n- `isInsidePill` falls back to the touch window's own rect while the pill's\n  laid-out rect lags a resize animation, so a swipe starting anywhere on\n  the visible touch surface is arbitrated, not only on the empty strip by\n  the camera. A stationary tap still passes through untouched (artwork\n  opens its app, soundwave toggles playback); once movement passes touch\n  slop the pending click is cancelled once (`IslandSwipeCoordinator`, the\n  v1.11.4 decision logic, unchanged in behaviour).\n\n**Device verification: NOT performed in this run** (no physical device was\navailable to the build). The fix is verified by unit tests for the\narbitration/suppression logic and by compilation only. Before release,\nverify on a physical device:\n\n- [ ] Play music (Omnity or another app), open a chat/messaging app, swipe\n      **down starting on the artwork** of the visible island → expands.\n- [ ] Same, swipe down starting on the **soundwave** and on the **pill\n      centre/camera strip** → expands each time.\n- [ ] Stationary tap on artwork opens the source app; tap on soundwave\n      toggles play/pause (no expand, no ripple-then-expand).\n- [ ] Short drag (< slop*4) cancels the tap but does not expand.\n- [ ] Upward/sideways swipe on the compact island dismisses the peek.\n- [ ] Foreground the source app itself → island hidden (nothing to swipe);\n      leave it → island returns and the swipe works again.\n- [ ] Expanded card: controls, sliders, queue and lyrics still work;\n      swipe-up collapses.\n- [ ] Repeat in a second unrelated app (browser or mail) and after locking/\n      unlocking and after returning Home.\n\n## 2. Nothing Phone global theme (SMBraille removed)\n\n- The former second pill style (renderer, settings entry, tests, assets) is\n  **removed completely**; saves carrying its old field still decode and keep\n  every other choice.\n- New shared global theme (`GlobalTheme`: Omnity / Nothing Phone) lives in\n  `ThemeSettings` and drives **both** the app (`ui/theme/Theme.kt` →\n  `ui/theme/NothingTheme.kt`) and the island (the \"nothing\" palette in\n  `dynamicisland/ui/Theme.kt`, selected by `IslandOverlay.palette`).\n- Ported from Nothing Modes at commit\n  `5bc79e99113893ccfbbdb95b6f33ab166158820e` (GPL-3.0, same licence as\n  Omnity): `NothingModesTheme.kt` (dark/light colour schemes),\n  `NothingTypography.kt` (Doto displays, Space Grotesk UI, Space Mono\n  labels), `NothingShapes.kt`, `NothingSpacing.kt`, and fonts\n  `doto.ttf`, `space_grotesk.ttf`, `space_mono_regular.ttf`,\n  `space_mono_bold.ttf`. Attribution headers are kept in both ported files;\n  see THIRD_PARTY_NOTICES.md. Selecting Nothing changes colours, fonts,\n  shapes and spacing across the app and all island states (compact,\n  expanded, queue, notification cards); light/dark/system still applies.\n- **Navigation-bar style** (`NavbarStyle`, Settings › Appearance ›\n  Navigation bar style) is the independent navbar-only layer: it overrides\n  only navigation-bar tokens (`ui/theme/SystemBars.kt`) on top of any\n  global theme and never restyles screens or the island. Precedence:\n  navbar style > global theme (for the bar); global theme > island palette\n  (for the island). Both persist independently; pre-v1.11.5 saves migrate\n  to Omnity + \"follow global\" with the island palette preserved.\n- The old island palette setting is relabelled **\"Island palette (island\n  only)\"** so it cannot be confused with the global theme or the navbar\n  layer. Theme choices show a labelled preview (name + summary) in their\n  picker sheets.\n\nRemaining exception: font fallbacks are Android's built-in families if a\nbundled font ever fails to load (Compose `FontFamily` resolution), and the\nPlayerTheme (full-screen player) keeps its artwork-seeded scheme under\neither global theme, as before.\n\n## 3. Island action popover: icon above label\n\n`ContentBinder.actionButton` now builds a vertical item — the action's icon\n(Omnity's existing `symbol_*` set, chosen by title/style via\n`core/ActionIcons.kt`) **above** its title, centred, with the label directly\nbelow. Touch targets stay ≥56dp, labels wrap to two lines and follow\naccessibility font scaling, and each action keeps its exact behaviour.\n\n## 4. Expanded lyrics grow downward\n\nTapping the sung line in the expanded island toggles the full lyrics\n**below the song/artist header, in the card's own column flow** — the\ncontrols are pushed down and stay visible and tappable throughout; nothing\nis drawn over them. The region is capped (`IslandLyrics.expandedCapDp`,\n176dp on tall screens, shrinking on short ones) and scrolls internally,\nauto-scrolling to the sung line. It reuses the existing inline lyrics\nsource/synchronisation (`IslandLyrics`, the player's own feed) — no second\npipeline, no polling, no duplicated lines.\n\n## Tests\n\n`V1115LogicTest` covers swipe arbitration over an unrelated foreground app,\nsource suppression, tap preservation, global/navbar persistence and\nmigration, navbar precedence colours, the Nothing island tokens, popover\nicon mapping, the lyrics cap/index, and the absence of the removed style\nfrom saved settings. The two pre-existing island settings tests were updated\nfor the removed style field.",
+  "highlights": [
+   "`setTouchable` now pushes the flag change to the window manager",
+   "`reassertWindows()` runs whenever the confirmed foreground package changes",
+   "`isInsidePill` falls back to the touch window's own rect while the pill's",
+   "[ ] Play music (Omnity or another app), open a chat/messaging app, swipe",
+   "[ ] Same, swipe down starting on the **soundwave** and on the **pill",
+   "[ ] Stationary tap on artwork opens the source app; tap on soundwave",
+   "[ ] Short drag (< slop*4) cancels the tap but does not expand.",
+   "[ ] Upward/sideways swipe on the compact island dismisses the peek.",
+   "[ ] Foreground the source app itself → island hidden (nothing to swipe);",
+   "[ ] Expanded card: controls, sliders, queue and lyrics still work;",
+   "[ ] Repeat in a second unrelated app (browser or mail) and after locking/",
+   "The former second pill style (renderer, settings entry, tests, assets) is",
+   "New shared global theme (`GlobalTheme`: Omnity / Nothing Phone) lives in",
+   "Ported from Nothing Modes at commit",
+   "**Navigation-bar style** (`NavbarStyle`, Settings › Appearance ›",
+   "The old island palette setting is relabelled **\"Island palette (island"
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-25T22:51:53Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.11.5.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/Omnity-TV-v1.11.5.apk",
+    "size": 19280293
+   },
+   {
+    "name": "Omnity-Wear-v1.11.5.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/Omnity-Wear-v1.11.5.apk",
+    "size": 29557518
+   },
+   {
+    "name": "Omnity-v1.11.5-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/Omnity-v1.11.5-arm64-v8a.apk",
+    "size": 39273180
+   },
+   {
+    "name": "Omnity-v1.11.5-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/Omnity-v1.11.5-armeabi-v7a.apk",
+    "size": 35109138
+   },
+   {
+    "name": "Omnity-v1.11.5-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/Omnity-v1.11.5-universal.apk",
+    "size": 85543342
+   },
+   {
+    "name": "Omnity-v1.11.5-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/Omnity-v1.11.5-x86_64.apk",
+    "size": 42238839
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.11.5/SHA256SUMS.txt",
+    "size": 557
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.11.4",
   "name": "Omnity v1.11.4",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.11.4",
