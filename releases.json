@@ -1,5 +1,73 @@
 [
  {
+  "tag_name": "omnity-v1.12.0",
+  "name": "Omnity v1.12.0",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.12.0",
+  "body": "# Dot-Matrix default, slimmer settings, no telemetry, TV lyrics in motion — v1.12.0\n\nv1.12.0 follows v1.11.6 (baseline `6ae1b746`). It renames and re-defaults the\nglobal themes, trims Settings (About is now Help only), removes all usage\ntelemetry from phone and desktop, fixes the managed music cache so listened\nsongs are actually kept offline, and brings focused performance work:\ndeferred startup inits, lifecycle-aware flow collection, and listening\nhistory in SQLite instead of whole-file JSON rewrites. The phone player's\nquick-actions popover is smaller and now fans downward when its button sits\nnear the top of the screen, and TV lyrics gain animated follow, gated blur,\nand a word-by-word sweep. Version 1.12.0 is versionCode 67.\n\n## 1. Global themes: Dot-Matrix by default, Omnity renamed Material\n\n- The Nothing Phone theme is now **Dot-Matrix** and is the default global\n  theme for new installs and for saves that carry no global-theme field.\n- The former Omnity theme is now **Material**.\n- Internal enum names are unchanged (`NOTHING`/`OMNITY`), so existing saves\n  and the island palette ids are unaffected; only display labels changed.\n- The Global theme row's subtext was removed.\n- Font picking (\"Fonts & readability\") is disabled while Dot-Matrix is\n  selected — Dot-Matrix brings its own type, so picking had no effect —\n  greyed out with the subtext \"Choose a different global theme to change\n  fonts\". Under Material the row is tappable with its normal subtext.\n\n## 2. Settings trimmed\n\n- **Navigation bar style** removed (entry, dialog, layout listing). The\n  underlying `NavbarStyle` setting and system-bar colour logic are untouched\n  and still honour saved values, defaulting to following the global theme.\n- **Material look** toggle removed from Appearance.\n- **About** now contains only **Help** (\"Show the welcome again\", \"Export\n  diagnostics\"). The Developers, Community, and Privacy groups are gone:\n  developer cards, community banner, contributors, support/star/source-code\n  rows, and the remote-config follow links were deleted with their layout\n  groups. The Updates category (\"What's new\", update checks) is unchanged,\n  as is \"Show stats for nerds\" (it lives on the Player page).\n- The version/license footer line at the bottom of the Settings home list\n  was removed.\n\n## 3. Telemetry removed, everywhere in the apps\n\n- Android: the anonymous usage counting (`Usage` + `UsageUploadWorker`, its\n  periodic/first-report WorkManager jobs, the \"Count this phone in usage\n  numbers\" setting, and its play/active call sites) is deleted, along with\n  its tests.\n- Desktop: the opt-in install count (`DesktopUsage`, its \"Count this\n  install\" toggle, start call, and tests) is deleted.\n- Shared: the dormant per-host byte-counting interceptor in `Http` was\n  removed.\n- Not telemetry, unchanged: update checks, the dashboard configuration\n  fetch (addon catalog and banners), and the server-side `usage-api`\n  worker (no clients report to it any longer).\n\n## 4. Managed music cache actually caches\n\nThe qualifying-listen tracker only opened a segment on\n`onIsPlayingChanged(true)`, which ExoPlayer never emits when a track changes\nwhile already playing (auto-advance, skip-while-playing, crossfade\nhand-over) — so seamless listening almost never qualified and Cache\nmanagement stayed empty. Qualification now hooks the same threshold\ncrossing that records listening history in `trackListening`\n(`min(30s, duration/2)`, once per listen), reusing the existing\nexclusions, snapshot, and acquisition engine. The event-driven\n`QualifyingTracker` and its test are deleted. Already-cached songs are\ntouched and already-downloaded songs are skipped, as before, so nothing is\nfetched twice for one listen.\n\nAlso fixed: **Cache on mobile data** now has an effect. Acquisitions check\nthe setting together with the current network (metered connections are\nrefused with an \"metered\" abort at enqueue and at attempt) instead of\nignoring it.\n\n## 5. Performance\n\n- **Startup:** twelve non-critical stores (articles, podcasts, reco models,\n  artist photos/genres, mix snapshots, listened collections, home\n  dismissals, new releases) no longer read their files/prefs synchronously\n  during `Application.onCreate`; they initialise in a background launch at\n  the end of `Core.init` and publish into their flows when ready.\n- **Collection:** all `collectAsState()` in `:app`, `:tv`, and `:wear`\n  became `collectAsStateWithLifecycle()` (collection pauses while screens\n  are stopped), and the root activity's welcome/animation reads were\n  narrowed with `derivedStateOf`. The service-hosted recognize overlay\n  deliberately keeps plain collection so it stays reactive in the\n  background.\n- **History storage:** listening history persists to SQLite\n  (`filesDir/history.db`) on Android instead of re-encoding up to 10,000\n  records to JSON on every debounced save — one transaction per save burst,\n  migrating the old `history.json` once (renamed to\n  `history.json.migrated`). The `History` API is unchanged; callers without\n  an installed store (desktop, tests) keep the JSON file.\n\n## 6. Phone player popover\n\nThe quick-actions popover is smaller (40dp icon circles, 20dp glyphs, 12sp\nlabels, tighter spacing — roughly 68dp per item instead of 88dp), so the\n\"More\" item fits on screen. When the \"…\" button sits near the top of the\nscreen — lyrics expanded — the popover now fans **downward** from the\nbutton instead of upward off-screen: stack order reverses (More nearest\nthe button), enter/exit stagger and slide direction flip to match, and\nthe stack scrolls normally if even downward it doesn't fit.\n\n## 7. TV\n\n- **Lyrics in motion:** the synced-lyrics list animates to the sung line\n  instead of jumping; lines ease by distance (colour/alpha tweens, springy\n  scale — sung line largest); neighbouring lines within distance 2 get a\n  soft blur on API 31+ boxes outside Lite mode; and the sung line sweeps\n  word by word from the shared word timings. Reduced motion snaps instead.\n- **Player transition:** opening Now Playing rises, fades, and scales in\n  over 320ms; leaving fades the page beneath back in over 200ms. Skipped\n  under Reduced motion or Lite mode; all other page changes stay instant.\n\n## 8. Fixes made to reach a green release gate\n\n- Theme-default test expectations updated for the Dot-Matrix default\n  (old-save migration, tokens lab), and the Library shortcuts screenshot\n  test pinned to Material — at small-phone width some tile labels truncate\n  under Dot-Matrix's wider font, a layout follow-up worth its own change.\n- Pre-existing Dynamic Island lint errors (31) fixed with SDK guards and\n  fallbacks (audio playback capture, window insets, tile subtitle,\n  vibrator manager, call-person name, foreground-service APIs), a\n  restricted-API suppression for the media compat view, and a proper flow\n  collect in the global-theme preview.\n\n## Verification\n\nCI on the nightly mirror (`darkian-kestrel/omnity`, branch `perf-work`):\nunit tests + lint, Android UI regression subset + lint, desktop, web,\niOS core, Node services, and the website checks all pass for this release\ncandidate. Publishing itself remains the manual **Release** workflow\ndispatch on the origin repository with the official signing secrets;\nthis tree only prepares the version, changelog, and these notes.",
+  "highlights": [
+   "The Nothing Phone theme is now **Dot-Matrix** and is the default global",
+   "The former Omnity theme is now **Material**.",
+   "Internal enum names are unchanged (`NOTHING`/`OMNITY`), so existing saves",
+   "The Global theme row's subtext was removed.",
+   "Font picking (\"Fonts & readability\") is disabled while Dot-Matrix is",
+   "**Navigation bar style** removed (entry, dialog, layout listing). The",
+   "**Material look** toggle removed from Appearance.",
+   "**About** now contains only **Help** (\"Show the welcome again\", \"Export",
+   "The version/license footer line at the bottom of the Settings home list",
+   "Android: the anonymous usage counting (`Usage` + `UsageUploadWorker`, its",
+   "Desktop: the opt-in install count (`DesktopUsage`, its \"Count this",
+   "Shared: the dormant per-host byte-counting interceptor in `Http` was",
+   "Not telemetry, unchanged: update checks, the dashboard configuration",
+   "**Startup:** twelve non-critical stores (articles, podcasts, reco models,",
+   "**Collection:** all `collectAsState()` in `:app`, `:tv`, and `:wear`",
+   "**History storage:** listening history persists to SQLite",
+   "**Lyrics in motion:** the synced-lyrics list animates to the sung line",
+   "**Player transition:** opening Now Playing rises, fades, and scales in",
+   "Theme-default test expectations updated for the Dot-Matrix default",
+   "Pre-existing Dynamic Island lint errors (31) fixed with SDK guards and"
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-27T14:34:23Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.12.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/Omnity-TV-v1.12.0.apk",
+    "size": 19296677
+   },
+   {
+    "name": "Omnity-Wear-v1.12.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/Omnity-Wear-v1.12.0.apk",
+    "size": 29573902
+   },
+   {
+    "name": "Omnity-v1.12.0-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/Omnity-v1.12.0-arm64-v8a.apk",
+    "size": 39289564
+   },
+   {
+    "name": "Omnity-v1.12.0-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/Omnity-v1.12.0-armeabi-v7a.apk",
+    "size": 35125522
+   },
+   {
+    "name": "Omnity-v1.12.0-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/Omnity-v1.12.0-universal.apk",
+    "size": 85559726
+   },
+   {
+    "name": "Omnity-v1.12.0-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/Omnity-v1.12.0-x86_64.apk",
+    "size": 42255223
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.12.0/SHA256SUMS.txt",
+    "size": 557
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.11.6",
   "name": "Omnity v1.11.6",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.11.6",
