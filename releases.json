@@ -1,5 +1,56 @@
 [
  {
+  "tag_name": "omnity-v1.13.0",
+  "name": "Omnity v1.13.0",
+  "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.13.0",
+  "body": "# True Fan game, Audiomack source, queue artist filter, seasonal icons — v1.13.0\n\nv1.13.0 follows v1.12.0 (baseline `f6c4cad7`, versionCode 67). It adds the\nTrue Fan guessing minigame, Audiomack as an opt-in high-quality playback and\ndownload source, a durable include/exclude artist filter for Up next, and\nseasonal launcher icons that follow the calendar. The Pearl app icon is\nretired. Version 1.13.0 is versionCode 68.\n\n## 1. True Fan minigame\n\nLibrary → **True Fan**: pick an artist (from your most-played and liked\nartists, or type any artist), and the game fetches that artist's songs live,\nplays a 15-second snippet of a random one from a random offset, and asks\nwhich song it is. While a snippet plays, nothing identifying is shown — no\ntitle, artist credit, artwork, or duration — only the play row up top and\nfour title-only options at the bottom. Answers reveal correct/wrong in\nplace, with score and streak kept across 10 rounds and a results screen\n(play again with a reshuffled set, or change artist). There is no bundled\ncatalogue: rounds are whatever the search returns that day. The game page\nis excluded from the player chrome so the mini player can't leak the\nanswer's title.\n\n## 2. Audiomack as a built-in source\n\nAudiomack joins the built-in sources behind the existing `StreamSource`\ncontract, after JioSaavn in the high-bitrate tier:\n\n- Signed public catalogue calls (OAuth 1.0a with the web client credentials\n  audiomack.com itself uses): search, strict catalogue matching on title,\n  artists, album, and duration (premium-only and private tracks excluded),\n  then a signed highest-quality stream URL fetched just before playback and\n  verified against its audio bytes, with the bitrate taken from the file\n  itself.\n- Opt-in in Settings → Audio add-ons → **Audiomack** (off by default), on\n  the same terms as JioSaavn: the quality ceiling must allow it and the\n  unmetered-networks rule applies. No Audiomack account or linking is\n  involved; plays are not reported to Audiomack.\n- Wired into the fast high-bitrate path at song start, ready-ahead preload,\n  and neighbour warm-up (JioSaavn first, Audiomack on miss), the generic\n  external-search fallback, and downloads (after JioSaavn, before YouTube).\n\n## 3. Up next artist filter\n\nThe queue's ⋯ menu gains **Filter queue**: pick Off, Exclude artists, or\nInclude only, and name the artists. Excluded artists' upcoming songs leave\nthe queue automatically; in Include mode only matching songs stay queued.\nThe filter is durable (persisted across queue resets and restarts) until\nedited again in the same popup, whose menu label summarises the active\nstate. The song playing now is never removed — the filter governs what\ncomes next, and matching is by whole artist name.\n\n## 4. Seasonal dynamic app icons\n\nFour seasonal artworks (Christmas, Halloween, Easter, New Year) join the\nlauncher icon picker, individually selectable, plus a **Seasonal** choice\nthat follows the calendar: Easter (Good Friday to Easter Monday, computed\nper year), Halloween (Oct 28–Nov 1), Christmas (Dec 20–26), and New Year\n(Dec 31–Jan 3), falling back to Classic outside those windows. The seasonal\nchoice is re-applied at each app start only when the date's icon changed.\nThe **Pearl** icon is retired: it leaves the picker, phones still on it move\nto Classic at next start (their launcher entry is preserved), and its alias\nstays in the manifest for that migration.\n\n## Verification\n\nCI on the nightly mirror (`darkian-kestrel/omnity`, branch `main`): unit\ntests + lint, Android UI regression subset + lint, desktop, web, iOS core,\nNode services, and the website checks pass for this release candidate.\nPublishing remains the manual **Release** workflow dispatch on the origin\nrepository with the official signing secrets.",
+  "highlights": [
+   "Signed public catalogue calls (OAuth 1.0a with the web client credentials",
+   "Opt-in in Settings → Audio add-ons → **Audiomack** (off by default), on",
+   "Wired into the fast high-bitrate path at song start, ready-ahead preload,"
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-29T02:11:08Z",
+  "assets": [
+   {
+    "name": "Omnity-TV-v1.13.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/Omnity-TV-v1.13.0.apk",
+    "size": 19313061
+   },
+   {
+    "name": "Omnity-Wear-v1.13.0.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/Omnity-Wear-v1.13.0.apk",
+    "size": 29606670
+   },
+   {
+    "name": "Omnity-v1.13.0-arm64-v8a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/Omnity-v1.13.0-arm64-v8a.apk",
+    "size": 39395602
+   },
+   {
+    "name": "Omnity-v1.13.0-armeabi-v7a.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/Omnity-v1.13.0-armeabi-v7a.apk",
+    "size": 35231560
+   },
+   {
+    "name": "Omnity-v1.13.0-universal.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/Omnity-v1.13.0-universal.apk",
+    "size": 85665764
+   },
+   {
+    "name": "Omnity-v1.13.0-x86_64.apk",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/Omnity-v1.13.0-x86_64.apk",
+    "size": 42361261
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "browser_download_url": "https://github.com/darkian-studio/releases/releases/download/omnity-v1.13.0/SHA256SUMS.txt",
+    "size": 557
+   }
+  ]
+ },
+ {
   "tag_name": "omnity-v1.12.0",
   "name": "Omnity v1.12.0",
   "html_url": "https://github.com/darkian-studio/releases/releases/tag/omnity-v1.12.0",
